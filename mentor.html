@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edusphere — Mentors & Local Tutors</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gradient-to-br from-white via-slate-50 to-indigo-50 min-h-screen font-sans">
+
+  <!-- Header -->
+  <header class="w-full flex justify-between items-center px-8 py-4 bg-white shadow">
+    <a href="student-dashboard.html" class="px-4 py-2 bg-gray-200 rounded-lg hover:bg-gray-300">← Back</a>
+    <h1 class="text-2xl font-bold text-gray-800">Mentors & Local Tutors</h1>
+    <a href="../index.html" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Home</a>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-6 py-8">
+    
+
+    <!-- Find Mentors Section -->
+    <section id="find-mentors-section" class="bg-white/70 backdrop-blur-lg rounded-2xl shadow-xl p-8 border border-slate-200 mb-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-slate-900 mb-4">Find Your Perfect Mentor</h2>
+        <p class="text-slate-600">Discover experienced mentors to guide your learning journey</p>
+      </div>
+      
+      <!-- Student Dashboard Format -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Student Details -->
+        <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6">
+          <h3 class="text-xl font-bold text-blue-800 mb-4">Student Details</h3>
+          <div class="space-y-3">
+            <div class="flex justify-between">
+              <span class="font-medium text-gray-700">Student Name:</span>
+              <span class="text-gray-600">[Your Name]</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="font-medium text-gray-700">Class:</span>
+              <span class="text-gray-600">[Your Class]</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="font-medium text-gray-700">Phone No:</span>
+              <span class="text-gray-600">[Your Phone]</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="font-medium text-gray-700">Course:</span>
+              <span class="text-gray-600">[Your Course]</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Assignments & Progress -->
+        <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-6">
+          <h3 class="text-xl font-bold text-green-800 mb-4">Assignments & Progress</h3>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between p-3 bg-white rounded-lg">
+              <span class="font-medium text-gray-700">Submit Homework</span>
+              <button class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">Submit</button>
+            </div>
+            <div class="flex items-center justify-between p-3 bg-white rounded-lg">
+              <span class="font-medium text-gray-700">View Results</span>
+              <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">View</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Communication -->
+        <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-6">
+          <h3 class="text-xl font-bold text-purple-800 mb-4">Communication</h3>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between p-3 bg-white rounded-lg">
+              <span class="font-medium text-gray-700">Chat with Mentor</span>
+              <button class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition">Open Chat</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Class Schedule -->
+        <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl p-6">
+          <h3 class="text-xl font-bold text-orange-800 mb-4">Class Schedule</h3>
+          <div class="space-y-3">
+            <div class="p-3 bg-white rounded-lg">
+              <div class="font-medium text-gray-700 mb-2">Today's Class</div>
+              <div class="text-sm text-gray-600">Mathematics - 10:00 AM</div>
+            </div>
+            <div class="p-3 bg-white rounded-lg">
+              <div class="font-medium text-gray-700 mb-2">Upcoming Sessions</div>
+              <div class="text-sm text-gray-600">Physics - Tomorrow 2:00 PM</div>
+            </div>
+            <div class="flex space-x-2">
+              <button class="px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition text-sm">Start</button>
+              <button class="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition text-sm">Reschedule</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Study Material -->
+        <div class="bg-gradient-to-br from-indigo-50 to-indigo-100 rounded-xl p-6">
+          <h3 class="text-xl font-bold text-indigo-800 mb-4">Study Material</h3>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between p-3 bg-white rounded-lg">
+              <span class="font-medium text-gray-700">Upload Notes (PDF)</span>
+              <button class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">Open</button>
+            </div>
+            <div class="flex items-center justify-between p-3 bg-white rounded-lg">
+              <span class="font-medium text-gray-700">Video Links</span>
+              <button class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">Open</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feedback & Reviews -->
+        <div class="bg-gradient-to-br from-pink-50 to-pink-100 rounded-xl p-6">
+          <h3 class="text-xl font-bold text-pink-800 mb-4">Feedback & Reviews</h3>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between p-3 bg-white rounded-lg">
+              <span class="font-medium text-gray-700">Student Feedback for Website</span>
+              <button class="px-4 py-2 bg-pink-600 text-white rounded-lg hover:bg-pink-700 transition">Submit</button>
+            </div>
+            <div class="flex items-center justify-between p-3 bg-white rounded-lg">
+              <span class="font-medium text-gray-700">Student Feedback for Mentors</span>
+              <button class="px-4 py-2 bg-pink-600 text-white rounded-lg hover:bg-pink-700 transition">Submit</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mentor Profile Modal -->
+  <div id="profile-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="text-2xl font-bold text-slate-900">Mentor Profile</h3>
+        <button id="modal-close" class="px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition">
+          Close
+        </button>
+      </div>
+      <div id="profile-body" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <script>
+
+
+    // Add interactive functionality for Find Mentors section
+    document.addEventListener('DOMContentLoaded', function() {
+      // All buttons in the Find Mentors section
+      const findMentorsButtons = document.querySelectorAll('#find-mentors-section button');
+      
+      findMentorsButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const buttonText = this.textContent.trim();
+          
+          if (buttonText.includes('Submit')) {
+            alert('Opening homework submission form...');
+          } else if (buttonText.includes('View')) {
+            alert('Opening results view...');
+          } else if (buttonText.includes('Open Chat')) {
+            alert('Opening chat with mentor...');
+          } else if (buttonText.includes('Start')) {
+            alert('Starting class session...');
+          } else if (buttonText.includes('Reschedule')) {
+            alert('Opening reschedule options...');
+          } else if (buttonText.includes('Open')) {
+            alert('Opening study material...');
+          } else if (buttonText.includes('Submit')) {
+            alert('Opening feedback form...');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

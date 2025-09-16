@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NEET Rank Wise Colleges</title>
+  <link rel="stylesheet" href="neet-style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>NEET Rank → State & College Finder</h1>
+      <p>Enter your NEET rank to see possible colleges.</p>
+    </header>
+
+    <section class="card">
+      <div class="row">
+        <label for="rankInput">Enter NEET Rank</label>
+        <input id="rankInput" type="number" min="1" placeholder="e.g. 1500">
+        <button id="findBtn">Find College</button>
+      </div>
+
+      <div class="row short">
+        <label for="stateFilter">Filter by state</label>
+        <select id="stateFilter">
+          <option value="">-- All States --</option>
+        </select>
+        <button id="showAll">Show All</button>
+      </div>
+
+      <div id="result" class="result">No results yet.</div>
+    </section>
+
+    <footer>
+      <small>Demo data only — replace with official NEET cutoff list for accuracy.</small>
+    </footer>
+  </main>
+
+  <script src="neet-script.js"></script>
+</body>
+</html>

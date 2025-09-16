@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JEE Notes - Edusphere</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    .subject-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+    .physics-icon { background: #3B82F6; color: white; }
+    .chemistry-icon { background: #F59E0B; color: white; }
+    .math-icon { background: #10B981; color: white; }
+    .download-btn { 
+      background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);
+      transition: all 0.3s ease;
+    }
+    .download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  
+  <!-- Header -->
+  <header class="w-full flex justify-between items-center px-8 py-4 bg-white shadow">
+    <a href="hs-entrance.html" class="px-4 py-2 bg-gray-200 rounded-lg hover:bg-gray-300">← Back</a>
+    <h1 class="text-2xl font-bold text-gray-800">JEE (Joint Entrance Examination) Notes</h1>
+    <a href="index.html" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Home</a>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-8 py-12">
+    
+    <!-- Exam Info -->
+    <div class="text-center mb-8">
+      <h2 class="text-4xl font-bold text-gray-900 mb-2">JEE Main & Advanced Notes</h2>
+      <p class="text-lg text-gray-600">Comprehensive study materials for JEE preparation</p>
+    </div>
+
+    <!-- Notes Section -->
+    <section>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="notesContainer">
+        <!-- Notes will be dynamically loaded here -->
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // JEE Notes Data
+    const jeeNotes = [
+      {
+        name: 'Physics - Mechanics',
+        icon: 'P',
+        iconClass: 'physics-icon',
+        description: 'Kinematics, Dynamics, Work, Energy, Momentum',
+        notes: [
+          'Unit 1: Kinematics - Motion in 1D, 2D, Projectile Motion, Relative Motion',
+          'Unit 2: Newton\'s Laws - Force, Inertia, Friction, Circular Motion',
+          'Unit 3: Work, Energy & Power - Work-Energy Theorem, Conservation of Energy',
+          'Unit 4: Momentum - Impulse, Collisions, Center of Mass',
+          'Unit 5: Rotational Motion - Angular Kinematics, Torque, Angular Momentum'
+        ]
+      },
+      {
+        name: 'Physics - Thermodynamics',
+        icon: 'T',
+        iconClass: 'physics-icon',
+        description: 'Heat, Temperature, Laws of Thermodynamics',
+        notes: [
+          'Unit 1: Heat & Temperature - Thermal Expansion, Heat Transfer',
+          'Unit 2: Kinetic Theory - Gas Laws, Maxwell Distribution',
+          'Unit 3: First Law - Internal Energy, Work, Heat',
+          'Unit 4: Second Law - Entropy, Heat Engines, Refrigerators',
+          'Unit 5: Thermodynamic Processes - Isothermal, Adiabatic, Cyclic'
+        ]
+      },
+      {
+        name: 'Physics - Waves & Oscillations',
+        icon: 'W',
+        iconClass: 'physics-icon',
+        description: 'Simple Harmonic Motion, Wave Properties',
+        notes: [
+          'Unit 1: Simple Harmonic Motion - SHM, Pendulum, Spring-Mass System',
+          'Unit 2: Wave Motion - Transverse, Longitudinal Waves, Wave Equation',
+          'Unit 3: Sound Waves - Doppler Effect, Beats, Standing Waves',
+          'Unit 4: Interference - Young\'s Double Slit, Coherence',
+          'Unit 5: Diffraction - Single Slit, Grating, Polarization'
+        ]
+      },
+      {
+        name: 'Physics - Electromagnetism',
+        icon: 'E',
+        iconClass: 'physics-icon',
+        description: 'Electricity, Magnetism, Electromagnetic Induction',
+        notes: [
+          'Unit 1: Electrostatics - Coulomb\'s Law, Electric Field, Potential',
+          'Unit 2: Current Electricity - Ohm\'s Law, RC Circuits, Power',
+          'Unit 3: Magnetism - Magnetic Field, Force on Current, Biot-Savart',
+          'Unit 4: Electromagnetic Induction - Faraday\'s Law, Lenz\'s Law',
+          'Unit 5: AC Circuits - Phasors, Resonance, Transformers'
+        ]
+      },
+      {
+        name: 'Chemistry - Physical Chemistry',
+        icon: 'PC',
+        iconClass: 'chemistry-icon',
+        description: 'Atomic Structure, Thermodynamics, Kinetics',
+        notes: [
+          'Unit 1: Atomic Structure - Bohr Model, Quantum Numbers, Electronic Configuration',
+          'Unit 2: Chemical Bonding - Ionic, Covalent, VSEPR Theory',
+          'Unit 3: Thermodynamics - Enthalpy, Entropy, Gibbs Free Energy',
+          'Unit 4: Chemical Kinetics - Rate Laws, Arrhenius Equation',
+          'Unit 5: Equilibrium - Le Chatelier\'s Principle, Kp, Kc'
+        ]
+      },
+      {
+        name: 'Chemistry - Organic Chemistry',
+        icon: 'OC',
+        iconClass: 'chemistry-icon',
+        description: 'Hydrocarbons, Functional Groups, Reactions',
+        notes: [
+          'Unit 1: Alkanes - Nomenclature, Preparation, Properties',
+          'Unit 2: Alkenes & Alkynes - Addition Reactions, Markownikoff\'s Rule',
+          'Unit 3: Aromatic Compounds - Benzene, Electrophilic Substitution',
+          'Unit 4: Functional Groups - Alcohols, Aldehydes, Ketones, Acids',
+          'Unit 5: Biomolecules - Carbohydrates, Proteins, Nucleic Acids'
+        ]
+      },
+      {
+        name: 'Chemistry - Inorganic Chemistry',
+        icon: 'IC',
+        iconClass: 'chemistry-icon',
+        description: 'Periodic Table, s-block, p-block, d-block',
+        notes: [
+          'Unit 1: Periodic Table - Trends, Periodicity, Classification',
+          'Unit 2: s-block Elements - Alkali & Alkaline Earth Metals',
+          'Unit 3: p-block Elements - Boron, Carbon, Nitrogen Families',
+          'Unit 4: d-block Elements - Transition Metals, Coordination Compounds',
+          'Unit 5: Metallurgy - Extraction, Refining, Alloys'
+        ]
+      },
+      {
+        name: 'Mathematics - Algebra',
+        icon: 'A',
+        iconClass: 'math-icon',
+        description: 'Complex Numbers, Quadratic Equations, Sequences',
+        notes: [
+          'Unit 1: Complex Numbers - Argand Plane, De Moivre\'s Theorem',
+          'Unit 2: Quadratic Equations - Nature of Roots, Vieta\'s Formulas',
+          'Unit 3: Progressions - AP, GP, HP, Sum of Series',
+          'Unit 4: Permutations & Combinations - Fundamental Principle, P&C',
+          'Unit 5: Binomial Theorem - Expansion, General Term, Properties'
+        ]
+      },
+      {
+        name: 'Mathematics - Calculus',
+        icon: 'C',
+        iconClass: 'math-icon',
+        description: 'Limits, Derivatives, Integration, Applications',
+        notes: [
+          'Unit 1: Limits - L\'Hospital\'s Rule, Continuity, Differentiability',
+          'Unit 2: Derivatives - Chain Rule, Implicit Differentiation',
+          'Unit 3: Applications - Maxima, Minima, Tangent, Normal',
+          'Unit 4: Integration - Methods, Substitution, By Parts',
+          'Unit 5: Definite Integration - Properties, Area, Volume'
+        ]
+      },
+      {
+        name: 'Mathematics - Coordinate Geometry',
+        icon: 'CG',
+        iconClass: 'math-icon',
+        description: 'Straight Lines, Circles, Conic Sections',
+        notes: [
+          'Unit 1: Straight Lines - Slope, Equation, Angle between Lines',
+          'Unit 2: Circles - Equation, Tangent, Chord, Power of Point',
+          'Unit 3: Parabola - Standard Equation, Focus, Directrix',
+          'Unit 4: Ellipse - Standard Equation, Eccentricity, Foci',
+          'Unit 5: Hyperbola - Standard Equation, Asymptotes, Properties'
+        ]
+      },
+      {
+        name: 'Mathematics - Trigonometry',
+        icon: 'T',
+        iconClass: 'math-icon',
+        description: 'Trigonometric Functions, Identities, Equations',
+        notes: [
+          'Unit 1: Trigonometric Ratios - Basic Identities, Compound Angles',
+          'Unit 2: Trigonometric Equations - General Solutions, Principal Values',
+          'Unit 3: Inverse Trigonometry - Domain, Range, Properties',
+          'Unit 4: Heights & Distances - Angle of Elevation, Depression',
+          'Unit 5: Trigonometric Series - Sum of Sines, Cosines'
+        ]
+      },
+      {
+        name: 'Mathematics - Probability & Statistics',
+        icon: 'P',
+        iconClass: 'math-icon',
+        description: 'Probability, Statistics, Random Variables',
+        notes: [
+          'Unit 1: Probability - Sample Space, Events, Conditional Probability',
+          'Unit 2: Random Variables - Discrete, Continuous, Probability Distribution',
+          'Unit 3: Statistics - Mean, Median, Mode, Standard Deviation',
+          'Unit 4: Correlation & Regression - Linear Correlation, Regression Lines',
+          'Unit 5: Hypothesis Testing - Type I, Type II Errors, p-value'
+        ]
+      }
+    ];
+
+    // Load notes on page load
+    function loadNotes() {
+      const container = document.getElementById('notesContainer');
+      container.innerHTML = '';
+      
+      jeeNotes.forEach(subject => {
+        const subjectCard = document.createElement('div');
+        subjectCard.className = 'bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-xl transition-shadow';
+        subjectCard.innerHTML = `
+          <div class="subject-icon ${subject.iconClass}">${subject.icon}</div>
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">${subject.name}</h3>
+          <p class="text-gray-600 mb-4">${subject.description}</p>
+          <div class="notes-content mb-4 text-left">
+            <h4 class="font-semibold text-gray-700 mb-2">Course Content:</h4>
+             <ul class="text-sm text-gray-600 space-y-1">
+               ${subject.notes.map(note => <li>• ${note}</li>).join('')}
+             </ul>
+          </div>
+          <div class="flex gap-2">
+            <button class="flex-1 download-btn text-white py-2 px-4 rounded-lg" onclick="downloadPDF('${subject.name}', ${JSON.stringify(subject.notes).replace(/"/g, '&quot;')})">
+              📄 PDF
+            </button>
+            <button class="flex-1 bg-gray-500 text-white py-2 px-4 rounded-lg hover:bg-gray-600 transition" onclick="downloadTXT('${subject.name}', ${JSON.stringify(subject.notes).replace(/"/g, '&quot;')})">
+              📝 TXT
+            </button>
+          </div>
+        `;
+        container.appendChild(subjectCard);
+      });
+    }
+
+    // Download as PDF
+    function downloadPDF(subjectName, notes) {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      
+      // Set font
+      doc.setFont("helvetica");
+      
+      // Title
+      doc.setFontSize(20);
+      doc.text('JEE Main & Advanced Notes', 20, 30);
+      
+       // Subject
+       doc.setFontSize(16);
+       doc.text(Subject: ${subjectName}, 20, 50);
+       
+       // Date
+       doc.setFontSize(12);
+       doc.text(Downloaded on: ${new Date().toLocaleDateString()}, 20, 60);
+      
+      // Line
+      doc.line(20, 65, 190, 65);
+      
+      // Content
+      doc.setFontSize(14);
+      doc.text('COURSE CONTENT:', 20, 80);
+      
+      let yPosition = 90;
+      doc.setFontSize(11);
+      
+       notes.forEach((note, index) => {
+         if (yPosition > 270) {
+           doc.addPage();
+           yPosition = 20;
+         }
+         doc.text(${index + 1}. ${note}, 20, yPosition);
+         yPosition += 8;
+       });
+      
+      // Footer
+      doc.setFontSize(10);
+      doc.text('Notes provided by Edusphere - Your Learning Partner', 20, 280);
+      
+       // Save
+       doc.save(${subjectName.replace(/[^a-zA-Z0-9]/g, '_')}_JEE_Notes.pdf);
+      
+      showDownloadMessage(subjectName, 'PDF');
+    }
+
+     // Download as TXT
+     function downloadTXT(subjectName, notes) {
+       let content = JEE Main & Advanced Notes\n;
+       content += Subject: ${subjectName}\n;
+       content += Downloaded on: ${new Date().toLocaleDateString()}\n;
+       content += \n${'='.repeat(50)}\n\n;
+       content += COURSE CONTENT:\n\n;
+       
+       notes.forEach((note, index) => {
+         content += ${index + 1}. ${note}\n;
+       });
+       
+       content += \n${'='.repeat(50)}\n;
+       content += \nNotes provided by Edusphere - Your Learning Partner\n;
+      
+      const blob = new Blob([content], { type: 'text/plain' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+       a.download = ${subjectName.replace(/[^a-zA-Z0-9]/g, '_')}_JEE_Notes.txt;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(url);
+      
+      showDownloadMessage(subjectName, 'TXT');
+    }
+
+    // Show download success message
+    function showDownloadMessage(subjectName, format) {
+      const notification = document.createElement('div');
+      notification.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 transition-all duration-300';
+      notification.innerHTML = `
+        <div class="flex items-center">
+          <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+          </svg>
+          ${subjectName} ${format} downloaded successfully!
+        </div>
+      `;
+      
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.style.opacity = '0';
+        notification.style.transform = 'translateX(100%)';
+        setTimeout(() => {
+          document.body.removeChild(notification);
+        }, 300);
+      }, 3000);
+    }
+
+    // Initialize page
+    loadNotes();
+  </script>
+
+</body>
+</html>

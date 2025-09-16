@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSE Notes - Edusphere</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    .subject-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+    .python-icon { background: #3B82F6; color: white; }
+    .c-icon { background: #8B5CF6; color: white; }
+    .html-icon { background: #F59E0B; color: white; }
+    .sql-icon { background: #6B7280; color: white; }
+    .java-icon { background: #1E40AF; color: white; }
+    .android-icon { background: #10B981; color: white; }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  
+  <!-- Header -->
+  <header class="w-full flex justify-between items-center px-8 py-4 bg-white shadow">
+    <a href="cse-years.html" class="px-4 py-2 bg-gray-200 rounded-lg hover:bg-gray-300">← Back</a>
+    <h1 class="text-2xl font-bold text-gray-800">CSE Notes & Materials</h1>
+    <a href="index.html" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Home</a>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-8 py-12">
+    
+    <!-- Year Display -->
+    <div class="text-center mb-8">
+      <h2 class="text-4xl font-bold text-gray-900 mb-2" id="yearTitle">CSE Notes</h2>
+      <p class="text-lg text-gray-600" id="yearDescription">Select your year to view relevant materials</p>
+    </div>
+
+    <!-- Notes Section -->
+    <section>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="notesContainer">
+        <!-- Notes will be dynamically loaded here -->
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Get year from URL parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    const year = urlParams.get('year') || '1';
+
+    // Year-specific data
+    const yearData = {
+      '1': {
+        title: '1st Year CSE Notes',
+        description: 'Foundation subjects and basic programming concepts',
+        subjects: [
+          { 
+            name: 'Mathematics-I', 
+            icon: 'M1', 
+            iconClass: 'python-icon', 
+            description: 'Calculus, Linear Algebra, Differential Equations',
+            notes: [
+              'Unit 1: Differential Calculus - Limits, Continuity, Derivatives, Maxima and Minima',
+              'Unit 2: Integral Calculus - Definite and Indefinite Integrals, Applications',
+              'Unit 3: Linear Algebra - Matrices, Determinants, Eigenvalues and Eigenvectors',
+              'Unit 4: Differential Equations - First Order, Second Order, Applications',
+              'Unit 5: Vector Calculus - Gradient, Divergence, Curl, Line and Surface Integrals'
+            ]
+          },
+          { 
+            name: 'Physics', 
+            icon: 'P', 
+            iconClass: 'c-icon', 
+            description: 'Mechanics, Thermodynamics, Waves',
+            notes: [
+              'Unit 1: Mechanics - Newton\'s Laws, Work, Energy, Momentum',
+              'Unit 2: Thermodynamics - Laws of Thermodynamics, Heat Engines',
+              'Unit 3: Waves and Oscillations - Simple Harmonic Motion, Wave Properties',
+              'Unit 4: Optics - Reflection, Refraction, Interference, Diffraction',
+              'Unit 5: Modern Physics - Quantum Mechanics, Photoelectric Effect'
+            ]
+          },
+          { 
+            name: 'Chemistry', 
+            icon: 'C', 
+            iconClass: 'html-icon', 
+            description: 'Organic, Inorganic, Physical Chemistry',
+            notes: [
+              'Unit 1: Atomic Structure - Bohr Model, Quantum Numbers, Electronic Configuration',
+              'Unit 2: Chemical Bonding - Ionic, Covalent, Metallic Bonds',
+              'Unit 3: Thermodynamics - Enthalpy, Entropy, Gibbs Free Energy',
+              'Unit 4: Organic Chemistry - Hydrocarbons, Functional Groups, Reactions',
+              'Unit 5: Electrochemistry - Galvanic Cells, Electrolysis, Corrosion'
+            ]
+          },
+          { 
+            name: 'Programming in C', 
+            icon: 'C', 
+            iconClass: 'c-icon', 
+            description: 'C Programming Fundamentals',
+            notes: [
+              'Unit 1: Introduction - History, Features, Structure of C Program',
+              'Unit 2: Data Types and Variables - int, float, char, arrays, strings',
+              'Unit 3: Control Structures - if-else, loops, switch-case',
+              'Unit 4: Functions - Definition, Declaration, Recursion, Scope',
+              'Unit 5: Pointers and Structures - Memory management, Dynamic allocation'
+            ]
+          },
+          { 
+            name: 'English', 
+            icon: 'E', 
+            iconClass: 'sql-icon', 
+            description: 'Technical Communication',
+            notes: [
+              'Unit 1: Grammar and Vocabulary - Tenses, Parts of Speech, Technical Terms',
+              'Unit 2: Reading Comprehension - Technical Texts, Analysis, Interpretation',
+              'Unit 3: Writing Skills - Technical Reports, Letters, Proposals',
+              'Unit 4: Presentation Skills - Public Speaking, Visual Aids, Body Language',
+              'Unit 5: Communication Technology - Email, Video Conferencing, Digital Tools'
+            ]
+          },
+          { 
+            name: 'Engineering Graphics', 
+            icon: 'EG', 
+            iconClass: 'android-icon', 
+            description: 'Technical Drawing and CAD',
+            notes: [
+              'Unit 1: Basic Drawing - Lines, Angles, Geometric Constructions',
+              'Unit 2: Projections - Orthographic, Isometric, Oblique Projections',
+              'Unit 3: Sectional Views - Full Section, Half Section, Offset Section',
+              'Unit 4: Dimensioning - Types, Standards, Tolerances',
+              'Unit 5: CAD Software - AutoCAD, SolidWorks, 3D Modeling'
+            ]
+          },
+          { 
+            name: 'Workshop Practice', 
+            icon: 'WP', 
+            iconClass: 'java-icon', 
+            description: 'Basic Workshop Skills',
+            notes: [
+              'Unit 1: Safety Rules - Workshop Safety, Personal Protective Equipment',
+              'Unit 2: Hand Tools - Measuring, Cutting, Shaping Tools',
+              'Unit 3: Machine Tools - Lathe, Milling, Drilling Machines',
+              'Unit 4: Welding - Arc Welding, Gas Welding, Safety Procedures',
+              'Unit 5: Sheet Metal Work - Cutting, Bending, Joining Techniques'
+            ]
+          },
+          { 
+            name: 'Environmental Science', 
+            icon: 'ES', 
+            iconClass: 'python-icon', 
+            description: 'Environmental Studies',
+            notes: [
+              'Unit 1: Ecosystem - Components, Energy Flow, Nutrient Cycles',
+              'Unit 2: Biodiversity - Conservation, Endangered Species, Hotspots',
+              'Unit 3: Pollution - Air, Water, Soil Pollution, Control Measures',
+              'Unit 4: Climate Change - Causes, Effects, Mitigation Strategies',
+              'Unit 5: Sustainable Development - Green Technology, Renewable Energy'
+            ]
+          }
+        ]
+      },
+      '2': {
+        title: '2nd Year CSE Notes',
+        description: 'Core computer science fundamentals',
+        subjects: [
+          { 
+            name: 'Mathematics-II', 
+            icon: 'M2', 
+            iconClass: 'python-icon', 
+            description: 'Probability, Statistics, Complex Analysis',
+            notes: [
+              'Unit 1: Probability - Sample Space, Events, Conditional Probability, Bayes Theorem',
+              'Unit 2: Random Variables - Discrete and Continuous, Probability Distributions',
+              'Unit 3: Statistics - Mean, Variance, Standard Deviation, Hypothesis Testing',
+              'Unit 4: Complex Analysis - Complex Numbers, Analytic Functions, Contour Integration',
+              'Unit 5: Numerical Methods - Root Finding, Interpolation, Numerical Integration'
+            ]
+          },
+          { 
+            name: 'Data Structures', 
+            icon: 'DS', 
+            iconClass: 'c-icon', 
+            description: 'Arrays, Linked Lists, Trees, Graphs',
+            notes: [
+              'Unit 1: Arrays - Static and Dynamic Arrays, Multidimensional Arrays, Operations',
+              'Unit 2: Linked Lists - Singly, Doubly, Circular Linked Lists, Operations',
+              'Unit 3: Stacks and Queues - Implementation, Applications, Priority Queues',
+              'Unit 4: Trees - Binary Trees, BST, AVL Trees, B-Trees, Tree Traversals',
+              'Unit 5: Graphs - Representation, Traversal (DFS, BFS), Shortest Path Algorithms'
+            ]
+          },
+          { 
+            name: 'Algorithms', 
+            icon: 'ALG', 
+            iconClass: 'html-icon', 
+            description: 'Sorting, Searching, Dynamic Programming',
+            notes: [
+              'Unit 1: Sorting Algorithms - Bubble, Selection, Insertion, Merge, Quick Sort',
+              'Unit 2: Searching Algorithms - Linear Search, Binary Search, Hashing',
+              'Unit 3: Dynamic Programming - Memoization, Tabulation, Classic Problems',
+              'Unit 4: Greedy Algorithms - Activity Selection, Huffman Coding, MST',
+              'Unit 5: Graph Algorithms - Dijkstra, Floyd-Warshall, Topological Sort'
+            ]
+          },
+          { 
+            name: 'Database Systems', 
+            icon: 'DB', 
+            iconClass: 'sql-icon', 
+            description: 'SQL, Normalization, Transactions',
+            notes: [
+              'Unit 1: Database Design - ER Model, Relational Model, Keys and Constraints',
+              'Unit 2: SQL - DDL, DML, DCL, Joins, Subqueries, Views, Indexes',
+              'Unit 3: Normalization - 1NF, 2NF, 3NF, BCNF, Functional Dependencies',
+              'Unit 4: Transactions - ACID Properties, Concurrency Control, Locking',
+              'Unit 5: Database Security - Authentication, Authorization, Encryption'
+            ]
+          },
+          { 
+            name: 'Computer Networks', 
+            icon: 'CN', 
+            iconClass: 'android-icon', 
+            description: 'OSI Model, TCP/IP, Routing',
+            notes: [
+              'Unit 1: Network Fundamentals - OSI Model, TCP/IP Protocol Suite',
+              'Unit 2: Physical Layer - Transmission Media, Encoding, Multiplexing',
+              'Unit 3: Data Link Layer - Error Detection, Flow Control, MAC Protocols',
+              'Unit 4: Network Layer - IP Addressing, Routing Algorithms, Congestion Control',
+              'Unit 5: Transport Layer - TCP, UDP, Connection Management, Quality of Service'
+            ]
+          },
+          { 
+            name: 'Object Oriented Programming', 
+            icon: 'OOP', 
+            iconClass: 'java-icon', 
+            description: 'C++, Java Programming',
+            notes: [
+              'Unit 1: OOP Concepts - Classes, Objects, Encapsulation, Inheritance',
+              'Unit 2: Polymorphism - Method Overloading, Overriding, Virtual Functions',
+              'Unit 3: C++ Programming - Templates, STL, Exception Handling',
+              'Unit 4: Java Programming - Packages, Interfaces, Collections Framework',
+              'Unit 5: Advanced Topics - Design Patterns, Memory Management, Threading'
+            ]
+          },
+          { 
+            name: 'Discrete Mathematics', 
+            icon: 'DM', 
+            iconClass: 'python-icon', 
+            description: 'Logic, Set Theory, Combinatorics',
+            notes: [
+              'Unit 1: Propositional Logic - Truth Tables, Logical Equivalences, Inference',
+              'Unit 2: Predicate Logic - Quantifiers, Predicates, Logical Reasoning',
+              'Unit 3: Set Theory - Sets, Relations, Functions, Cardinality',
+              'Unit 4: Combinatorics - Permutations, Combinations, Pigeonhole Principle',
+              'Unit 5: Graph Theory - Basic Concepts, Trees, Planar Graphs, Coloring'
+            ]
+          },
+          { 
+            name: 'Digital Logic Design', 
+            icon: 'DLD', 
+            iconClass: 'c-icon', 
+            description: 'Boolean Algebra, Logic Gates',
+            notes: [
+              'Unit 1: Boolean Algebra - Laws, Theorems, Boolean Functions',
+              'Unit 2: Logic Gates - AND, OR, NOT, NAND, NOR, XOR, XNOR Gates',
+              'Unit 3: Combinational Circuits - Adders, Multiplexers, Decoders',
+              'Unit 4: Sequential Circuits - Flip-flops, Counters, Registers',
+              'Unit 5: Memory Systems - RAM, ROM, Cache Memory, Memory Hierarchy'
+            ]
+          }
+        ]
+      },
+      '3': {
+        title: '3rd Year CSE Notes',
+        description: 'Advanced programming and systems',
+        subjects: [
+          { 
+            name: 'Operating Systems', 
+            icon: 'OS', 
+            iconClass: 'python-icon', 
+            description: 'Process Management, Memory Management',
+            notes: [
+              'Unit 1: Process Management - Process Creation, Scheduling, Synchronization',
+              'Unit 2: Memory Management - Virtual Memory, Paging, Segmentation',
+              'Unit 3: File Systems - File Organization, Directory Structure, Access Methods',
+              'Unit 4: I/O Systems - Device Drivers, Interrupts, DMA',
+              'Unit 5: Security and Protection - Access Control, Authentication, Cryptography'
+            ]
+          },
+          { 
+            name: 'Software Engineering', 
+            icon: 'SE', 
+            iconClass: 'c-icon', 
+            description: 'SDLC, Design Patterns, Testing',
+            notes: [
+              'Unit 1: Software Development Life Cycle - Waterfall, Agile, DevOps',
+              'Unit 2: Requirements Engineering - Elicitation, Analysis, Specification',
+              'Unit 3: Software Design - UML, Design Patterns, Architecture Patterns',
+              'Unit 4: Software Testing - Unit Testing, Integration Testing, System Testing',
+              'Unit 5: Software Maintenance - Evolution, Reengineering, Legacy Systems'
+            ]
+          },
+          { 
+            name: 'Web Development', 
+            icon: 'WD', 
+            iconClass: 'html-icon', 
+            description: 'HTML, CSS, JavaScript, React',
+            notes: [
+              'Unit 1: Frontend Technologies - HTML5, CSS3, Responsive Design',
+              'Unit 2: JavaScript - ES6+, DOM Manipulation, AJAX, Promises',
+              'Unit 3: React Framework - Components, State Management, Hooks',
+              'Unit 4: Backend Development - Node.js, Express, REST APIs',
+              'Unit 5: Database Integration - MongoDB, MySQL, Authentication, Security'
+            ]
+          },
+          { 
+            name: 'Machine Learning', 
+            icon: 'ML', 
+            iconClass: 'sql-icon', 
+            description: 'Supervised Learning, Neural Networks',
+            notes: [
+              'Unit 1: Introduction to ML - Types of Learning, Data Preprocessing',
+              'Unit 2: Supervised Learning - Linear Regression, Logistic Regression, SVM',
+              'Unit 3: Unsupervised Learning - Clustering, Dimensionality Reduction',
+              'Unit 4: Neural Networks - Perceptron, Backpropagation, Deep Learning',
+              'Unit 5: Model Evaluation - Cross-validation, Metrics, Hyperparameter Tuning'
+            ]
+          },
+          { 
+            name: 'Computer Graphics', 
+            icon: 'CG', 
+            iconClass: 'android-icon', 
+            description: '2D/3D Graphics, Rendering',
+            notes: [
+              'Unit 1: 2D Graphics - Line Drawing, Circle Drawing, Polygon Filling',
+              'Unit 2: 3D Graphics - 3D Transformations, Projections, Viewing',
+              'Unit 3: Rendering - Ray Tracing, Shading, Illumination Models',
+              'Unit 4: Animation - Keyframe Animation, Interpolation, Physics Simulation',
+              'Unit 5: Graphics APIs - OpenGL, DirectX, WebGL, Graphics Hardware'
+            ]
+          },
+          { 
+            name: 'Compiler Design', 
+            icon: 'CD', 
+            iconClass: 'java-icon', 
+            description: 'Lexical Analysis, Parsing',
+            notes: [
+              'Unit 1: Lexical Analysis - Regular Expressions, Finite Automata, Tokenization',
+              'Unit 2: Syntax Analysis - Context-Free Grammars, Parsing Techniques',
+              'Unit 3: Semantic Analysis - Type Checking, Symbol Tables, Scope Resolution',
+              'Unit 4: Code Generation - Intermediate Code, Target Code, Optimization',
+              'Unit 5: Runtime Systems - Memory Management, Garbage Collection, Error Handling'
+            ]
+          },
+          { 
+            name: 'Computer Architecture', 
+            icon: 'CA', 
+            iconClass: 'python-icon', 
+            description: 'CPU Design, Memory Hierarchy',
+            notes: [
+              'Unit 1: Instruction Set Architecture - RISC vs CISC, Addressing Modes',
+              'Unit 2: Processor Design - Pipelining, Branch Prediction, Superscalar',
+              'Unit 3: Memory Hierarchy - Cache Memory, Virtual Memory, Memory Management',
+              'Unit 4: I/O Systems - Interrupts, DMA, I/O Controllers, Buses',
+              'Unit 5: Parallel Processing - Multiprocessors, Multicore, GPU Computing'
+            ]
+          },
+          { 
+            name: 'Theory of Computation', 
+            icon: 'TOC', 
+            iconClass: 'c-icon', 
+            description: 'Automata, Computability',
+            notes: [
+              'Unit 1: Finite Automata - DFA, NFA, Regular Languages, Pumping Lemma',
+              'Unit 2: Pushdown Automata - Context-Free Languages, PDA, CFG',
+              'Unit 3: Turing Machines - Decidability, Recursively Enumerable Languages',
+              'Unit 4: Computability Theory - Halting Problem, Rice\'s Theorem, Reducibility',
+              'Unit 5: Complexity Theory - P vs NP, NP-Completeness, Approximation Algorithms'
+            ]
+          }
+        ]
+      },
+      '4': {
+        title: '4th Year CSE Notes',
+        description: 'Specialized topics and project work',
+        subjects: [
+          { 
+            name: 'Artificial Intelligence', 
+            icon: 'AI', 
+            iconClass: 'python-icon', 
+            description: 'Search Algorithms, Knowledge Representation',
+            notes: [
+              'Unit 1: Search Algorithms - BFS, DFS, A*, Minimax, Alpha-Beta Pruning',
+              'Unit 2: Knowledge Representation - Propositional Logic, Predicate Logic, Frames',
+              'Unit 3: Expert Systems - Rule-Based Systems, Inference Engines, Uncertainty',
+              'Unit 4: Natural Language Processing - Parsing, Semantic Analysis, Machine Translation',
+              'Unit 5: AI Applications - Computer Vision, Robotics, Game Playing, Chatbots'
+            ]
+          },
+          { 
+            name: 'Cloud Computing', 
+            icon: 'CC', 
+            iconClass: 'c-icon', 
+            description: 'AWS, Azure, Distributed Systems',
+            notes: [
+              'Unit 1: Cloud Fundamentals - Service Models (IaaS, PaaS, SaaS), Deployment Models',
+              'Unit 2: AWS Services - EC2, S3, RDS, Lambda, CloudFormation',
+              'Unit 3: Microsoft Azure - Virtual Machines, Storage, Databases, Functions',
+              'Unit 4: Distributed Systems - Consistency, Replication, Partitioning, CAP Theorem',
+              'Unit 5: Cloud Security - Identity Management, Encryption, Compliance, Monitoring'
+            ]
+          },
+          { 
+            name: 'Cybersecurity', 
+            icon: 'CS', 
+            iconClass: 'html-icon', 
+            description: 'Cryptography, Network Security',
+            notes: [
+              'Unit 1: Cryptography - Symmetric/Asymmetric Encryption, Hash Functions, Digital Signatures',
+              'Unit 2: Network Security - Firewalls, IDS/IPS, VPN, SSL/TLS',
+              'Unit 3: Application Security - OWASP Top 10, Secure Coding, Penetration Testing',
+              'Unit 4: Risk Management - Threat Modeling, Vulnerability Assessment, Incident Response',
+              'Unit 5: Compliance and Governance - GDPR, HIPAA, PCI DSS, Security Frameworks'
+            ]
+          },
+          { 
+            name: 'Final Year Project', 
+            icon: 'FYP', 
+            iconClass: 'sql-icon', 
+            description: 'Capstone Project Work',
+            notes: [
+              'Unit 1: Project Planning - Problem Definition, Literature Review, Methodology',
+              'Unit 2: System Design - Architecture, Database Design, API Design, UI/UX',
+              'Unit 3: Implementation - Coding Standards, Version Control, Testing Strategy',
+              'Unit 4: Documentation - Technical Documentation, User Manual, Presentation',
+              'Unit 5: Evaluation - Testing, Performance Analysis, Future Enhancements'
+            ]
+          },
+          { 
+            name: 'Data Science', 
+            icon: 'DS', 
+            iconClass: 'android-icon', 
+            description: 'Big Data, Analytics, Visualization',
+            notes: [
+              'Unit 1: Data Collection - Web Scraping, APIs, Database Integration, Data Cleaning',
+              'Unit 2: Exploratory Data Analysis - Statistical Analysis, Data Visualization, Insights',
+              'Unit 3: Machine Learning - Model Selection, Training, Validation, Deployment',
+              'Unit 4: Big Data Technologies - Hadoop, Spark, Kafka, NoSQL Databases',
+              'Unit 5: Data Visualization - Tableau, Power BI, D3.js, Interactive Dashboards'
+            ]
+          },
+          { 
+            name: 'Mobile App Development', 
+            icon: 'MAD', 
+            iconClass: 'java-icon', 
+            description: 'Android, iOS Development',
+            notes: [
+              'Unit 1: Android Development - Java/Kotlin, Activities, Fragments, Intents',
+              'Unit 2: iOS Development - Swift, View Controllers, Storyboards, Auto Layout',
+              'Unit 3: Cross-Platform - React Native, Flutter, Xamarin, Hybrid Apps',
+              'Unit 4: Mobile UI/UX - Material Design, Human Interface Guidelines, Responsive Design',
+              'Unit 5: App Deployment - App Store, Google Play, Testing, Analytics, Monetization'
+            ]
+          },
+          { 
+            name: 'Blockchain Technology', 
+            icon: 'BT', 
+            iconClass: 'python-icon', 
+            description: 'Cryptocurrency, Smart Contracts',
+            notes: [
+              'Unit 1: Blockchain Fundamentals - Distributed Ledger, Consensus Mechanisms, Mining',
+              'Unit 2: Cryptocurrencies - Bitcoin, Ethereum, Altcoins, Wallets, Exchanges',
+              'Unit 3: Smart Contracts - Solidity, DeFi, DApps, Gas Optimization',
+              'Unit 4: Blockchain Platforms - Hyperledger, Corda, EOS, Polkadot',
+              'Unit 5: Blockchain Applications - Supply Chain, Healthcare, Finance, Identity Management'
+            ]
+          },
+          { 
+            name: 'Internship', 
+            icon: 'INT', 
+            iconClass: 'c-icon', 
+            description: 'Industry Training',
+            notes: [
+              'Unit 1: Industry Exposure - Real-world Projects, Professional Environment',
+              'Unit 2: Technical Skills - Industry Tools, Best Practices, Code Reviews',
+              'Unit 3: Soft Skills - Communication, Teamwork, Problem Solving, Leadership',
+              'Unit 4: Professional Development - Networking, Mentorship, Career Planning',
+              'Unit 5: Project Documentation - Internship Report, Learning Outcomes, Recommendations'
+            ]
+          }
+        ]
+      }
+    };
+
+    // Update page content based on selected year
+    function updatePageContent() {
+      const data = yearData[year];
+      if (data) {
+        document.getElementById('yearTitle').textContent = data.title;
+        document.getElementById('yearDescription').textContent = data.description;
+        
+        const container = document.getElementById('notesContainer');
+        container.innerHTML = '';
+        
+        data.subjects.forEach(subject => {
+          const subjectCard = document.createElement('div');
+          subjectCard.className = 'bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-xl transition-shadow';
+          subjectCard.innerHTML = `
+            <div class="subject-icon ${subject.iconClass}">${subject.icon}</div>
+            <h3 class="text-xl font-semibold text-gray-800 mb-2">${subject.name}</h3>
+            <p class="text-gray-600 mb-4">${subject.description}</p>
+            <div class="notes-content mb-4 text-left">
+              <h4 class="font-semibold text-gray-700 mb-2">Course Content:</h4>
+              <ul class="text-sm text-gray-600 space-y-1">
+                ${subject.notes.map(note => <li>• ${note}</li>).join('')}
+              </ul>
+            </div>
+            <div class="flex gap-2">
+              <button class="flex-1 bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition" onclick="downloadPDF('${subject.name}', ${JSON.stringify(subject.notes).replace(/"/g, '&quot;')})">
+                📄 PDF
+              </button>
+              <button class="flex-1 bg-gray-500 text-white py-2 px-4 rounded-lg hover:bg-gray-600 transition" onclick="downloadTXT('${subject.name}', ${JSON.stringify(subject.notes).replace(/"/g, '&quot;')})">
+                📝 TXT
+              </button>
+            </div>
+          `;
+          container.appendChild(subjectCard);
+        });
+      }
+    }
+
+    // Initialize page content
+    updatePageContent();
+
+    // Download as PDF
+    function downloadPDF(subjectName, notes) {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      
+      // Set font
+      doc.setFont("helvetica");
+      
+      // Title
+      doc.setFontSize(20);
+      doc.text('CSE Notes - Edusphere', 20, 30);
+      
+      // Subject
+      doc.setFontSize(16);
+      doc.text(`Subject: ${subjectName}`, 20, 50);
+      
+      // Date
+      doc.setFontSize(12);
+      doc.text(`Downloaded on: ${new Date().toLocaleDateString()}`, 20, 60);
+      
+      // Line
+      doc.line(20, 65, 190, 65);
+      
+      // Content
+      doc.setFontSize(14);
+      doc.text('COURSE CONTENT:', 20, 80);
+      
+      let yPosition = 90;
+      doc.setFontSize(11);
+      
+      notes.forEach((note, index) => {
+        if (yPosition > 270) {
+          doc.addPage();
+          yPosition = 20;
+        }
+        doc.text(`${index + 1}. ${note}`, 20, yPosition);
+        yPosition += 8;
+      });
+      
+      // Footer
+      doc.setFontSize(10);
+      doc.text('Notes provided by Edusphere - Your Learning Partner', 20, 280);
+      
+      // Save
+      doc.save(`${subjectName.replace(/[^a-zA-Z0-9]/g, '_')}_CSE_Notes.pdf`);
+      
+      showDownloadMessage(subjectName, 'PDF');
+    }
+
+    // Download as TXT
+    function downloadTXT(subjectName, notes) {
+      // Create a formatted text content
+      const year = urlParams.get('year') || '1';
+      const yearTitle = yearData[year].title;
+      
+      let content = `${yearTitle}\n`;
+      content += `Subject: ${subjectName}\n`;
+      content += `Downloaded on: ${new Date().toLocaleDateString()}\n`;
+      content += `\n${'='.repeat(50)}\n\n`;
+      content += `COURSE CONTENT:\n\n`;
+      
+      notes.forEach((note, index) => {
+        content += `${note}\n`;
+      });
+      
+      content += `\n${'='.repeat(50)}\n`;
+      content += `\nNotes provided by Edusphere - Your Learning Partner\n`;
+      content += `Visit: ${window.location.origin}${window.location.pathname}\n`;
+      
+      // Create and download the file
+      const blob = new Blob([content], { type: 'text/plain' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${subjectName.replace(/[^a-zA-Z0-9]/g, '_')}_Year${year}_Notes.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(url);
+      
+      // Show success message
+      showDownloadMessage(subjectName, 'TXT');
+    }
+
+    // Show download success message
+    function showDownloadMessage(subjectName, format) {
+      // Create a temporary notification
+      const notification = document.createElement('div');
+      notification.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 transition-all duration-300';
+      notification.innerHTML = `
+        <div class="flex items-center">
+          <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+          </svg>
+          ${subjectName} ${format} downloaded successfully!
+        </div>
+      `;
+      
+      document.body.appendChild(notification);
+      
+      // Remove notification after 3 seconds
+      setTimeout(() => {
+        notification.style.opacity = '0';
+        notification.style.transform = 'translateX(100%)';
+        setTimeout(() => {
+          document.body.removeChild(notification);
+        }, 300);
+      }, 3000);
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Started - Edusphere</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-6">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-gray-900">Edusphere</h1>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-500 hover:text-gray-900">Home</a>
+                    <a href="#courses" class="text-gray-500 hover:text-gray-900">Courses</a>
+                    <a href="#mentors" class="text-gray-500 hover:text-gray-900">Mentors</a>
+                    <a href="#about" class="text-gray-500 hover:text-gray-900">About</a>
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <a href="index.html" class="text-gray-500 hover:text-gray-900">← Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-6">
+                Welcome to Edusphere
+            </h1>
+            <p class="text-xl text-white mb-8 max-w-3xl mx-auto">
+                Your journey to academic excellence starts here. Choose your path and begin learning with our comprehensive educational platform.
+            </p>
+            <div class="pulse-animation">
+                <div class="inline-block bg-white bg-opacity-20 backdrop-blur-sm rounded-full px-6 py-3">
+                    <span class="text-white font-semibold">🎓 Ready to Learn?</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <!-- Path Selection -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Choose Your Learning Path</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Student Path -->
+                <div class="bg-white rounded-xl shadow-lg p-8 card-hover">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-3xl">🎓</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">I'm a Student</h3>
+                        <p class="text-gray-600">Looking to learn and grow with expert guidance</p>
+                    </div>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center text-gray-700">
+                            <span class="text-green-500 mr-3">✓</span>
+                            Access to premium courses
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <span class="text-green-500 mr-3">✓</span>
+                            Connect with mentors
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <span class="text-green-500 mr-3">✓</span>
+                            AI-powered study tools
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <span class="text-green-500 mr-3">✓</span>
+                            Progress tracking
+                        </li>
+                    </ul>
+                    <a href="student-dashboard.html" class="w-full bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition text-center block">
+                        Start Learning
+                    </a>
+                </div>
+
+                <!-- Mentor Path -->
+                <div class="bg-white rounded-xl shadow-lg p-8 card-hover">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-3xl">👨‍🏫</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">I'm a Mentor</h3>
+                        <p class="text-gray-600">Ready to share knowledge and guide students</p>
+                    </div>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center text-gray-700">
+                            <span class="text-green-500 mr-3">✓</span>
+                            Create and sell courses
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <span class="text-green-500 mr-3">✓</span>
+                            Connect with students
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <span class="text-green-500 mr-3">✓</span>
+                            Earn from teaching
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <span class="text-green-500 mr-3">✓</span>
+                            Build your reputation
+                        </li>
+                    </ul>
+                    <a href="public/index.html" class="w-full bg-green-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-green-700 transition text-center block">
+                        Become a Mentor
+                    </a>
+                </div>
+
+                <!-- Creator Path -->
+                <div class="bg-white rounded-xl shadow-lg p-8 card-hover">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-3xl">🚀</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">I'm a Creator</h3>
+                        <p class="text-gray-600">Want to create educational content and courses</p>
+                    </div>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center text-gray-700">
+                            <span class="text-green-500 mr-3">✓</span>
+                            Content creation tools
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <span class="text-green-500 mr-3">✓</span>
+                            Course publishing platform
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <span class="text-green-500 mr-3">✓</span>
+                            Analytics and insights
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <span class="text-green-500 mr-3">✓</span>
+                            Community support
+                        </li>
+                    </ul>
+                    <a href="public/index.html" class="w-full bg-purple-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-purple-700 transition text-center block">
+                        Start Creating
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Access Section -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Quick Access</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <a href="jee-notes.html" class="bg-white rounded-lg shadow-md p-6 card-hover text-center">
+                    <div class="text-4xl mb-4">📚</div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">JEE Notes</h3>
+                    <p class="text-gray-600 text-sm">Comprehensive JEE preparation materials</p>
+                </a>
+                
+                <a href="neet-notes.html" class="bg-white rounded-lg shadow-md p-6 card-hover text-center">
+                    <div class="text-4xl mb-4">🧬</div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">NEET Notes</h3>
+                    <p class="text-gray-600 text-sm">Complete NEET study resources</p>
+                </a>
+                
+                <a href="cse-years.html" class="bg-white rounded-lg shadow-md p-6 card-hover text-center">
+                    <div class="text-4xl mb-4">💻</div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">CSE Materials</h3>
+                    <p class="text-gray-600 text-sm">Computer Science study materials</p>
+                </a>
+                
+                <a href="hs-entrance.html" class="bg-white rounded-lg shadow-md p-6 card-hover text-center">
+                    <div class="text-4xl mb-4">🏫</div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Entrance Exams</h3>
+                    <p class="text-gray-600 text-sm">Various entrance exam resources</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="bg-white rounded-2xl shadow-xl p-8 mb-16">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Why Choose Edusphere?</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">🤖</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">AI-Powered Learning</h3>
+                    <p class="text-gray-600">Personalized study plans and AI assistance to optimize your learning experience.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">👥</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Expert Mentors</h3>
+                    <p class="text-gray-600">Connect with experienced mentors who can guide you through your academic journey.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">📊</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Progress Tracking</h3>
+                    <p class="text-gray-600">Monitor your progress with detailed analytics and performance insights.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="text-center">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Ready to Start Your Learning Journey?</h2>
+            <p class="text-xl text-gray-600 mb-8">Join thousands of students who are already learning with Edusphere.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="student-dashboard.html" class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                    Get Started as Student
+                </a>
+                <a href="public/index.html" class="bg-gray-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-gray-700 transition">
+                    Become a Mentor
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Edusphere</h3>
+                    <p class="text-gray-400">Your modern learning hub for academic excellence.</p>
+                </div>
+                <div>
+                    <h4 class="text-md font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="#courses" class="text-gray-400 hover:text-white">Courses</a></li>
+                        <li><a href="#mentors" class="text-gray-400 hover:text-white">Mentors</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-md font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2">
+                        <li><a href="jee-notes.html" class="text-gray-400 hover:text-white">JEE Notes</a></li>
+                        <li><a href="neet-notes.html" class="text-gray-400 hover:text-white">NEET Notes</a></li>
+                        <li><a href="cse-years.html" class="text-gray-400 hover:text-white">CSE Materials</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-md font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Help Center</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2024 Edusphere. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Voice Assistant Floating Button -->
+    <div id="ai-assistant" class="fixed bottom-6 right-6 z-50">
+        <button id="ai-voice-btn" class="w-16 h-16 bg-gradient-to-r from-sky-500 to-indigo-500 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center group">
+            <svg id="ai-robot-icon" class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+            <svg id="ai-speaking-icon" class="w-8 h-8 text-white hidden" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/>
+            </svg>
+        </button>
+        <div id="ai-tooltip" class="absolute bottom-full right-0 mb-2 px-3 py-2 bg-slate-800 text-white text-sm rounded-lg opacity-0 transition-opacity duration-300 pointer-events-none">
+            <span id="tooltip-text">Meet Edusphere AI</span>
+            <div class="absolute top-full right-4 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-slate-800"></div>
+        </div>
+    </div>
+
+    <!-- AI Voice Modal -->
+    <div id="ai-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <!-- Modal Header -->
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900">Edusphere AI Assistant</h2>
+                    <button id="close-modal" class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center hover:bg-gray-300 transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- AI Avatar -->
+                <div class="text-center mb-6">
+                    <div id="modal-ai-avatar" class="w-20 h-20 bg-gradient-to-br from-sky-400 to-indigo-500 rounded-full mx-auto mb-3 flex items-center justify-center shadow-lg">
+                        <div id="modal-avatar-icon" class="text-2xl">🤖</div>
+                    </div>
+                    <h3 class="text-lg font-semibold text-slate-800">Your AI Learning Companion</h3>
+                </div>
+
+                <!-- Voice Controls -->
+                <div class="space-y-4">
+                    <!-- Main Control Button -->
+                    <div class="text-center">
+                        <button id="modal-speak-btn" class="w-16 h-16 bg-gradient-to-r from-sky-500 to-indigo-500 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center group">
+                            <svg id="modal-play-icon" class="w-6 h-6 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                            <svg id="modal-pause-icon" class="w-6 h-6 text-white hidden" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                            </svg>
+                        </button>
+                        <p id="modal-status-text" class="mt-3 text-slate-600 text-sm">Click to hear the introduction</p>
+                    </div>
+
+                    <!-- Voice Settings -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Voice</label>
+                            <select id="modal-voice-select" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:border-transparent text-sm">
+                                <option value="">Default Voice</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Speed</label>
+                            <input id="modal-speed-slider" type="range" min="0.5" max="2" step="0.1" value="1" 
+                                   class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                            <div class="text-xs text-slate-500 text-center mt-1">
+                                <span id="modal-speed-value">1.0x</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex gap-3">
+                        <button id="modal-stop-btn" class="flex-1 px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                            Stop
+                        </button>
+                        <button id="modal-repeat-btn" class="flex-1 px-4 py-2 bg-indigo-500 text-white rounded-lg hover:bg-indigo-600 transition text-sm font-medium">
+                            Repeat
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class EdusphereAIModal {
+            constructor() {
+                this.synth = window.speechSynthesis;
+                this.currentUtterance = null;
+                this.isSpeaking = false;
+                this.voices = [];
+                
+                this.initializeElements();
+                this.loadVoices();
+                this.setupEventListeners();
+            }
+
+            initializeElements() {
+                this.aiVoiceBtn = document.getElementById('ai-voice-btn');
+                this.aiTooltip = document.getElementById('ai-tooltip');
+                this.tooltipText = document.getElementById('tooltip-text');
+                this.aiRobotIcon = document.getElementById('ai-robot-icon');
+                this.aiSpeakingIcon = document.getElementById('ai-speaking-icon');
+                this.aiModal = document.getElementById('ai-modal');
+                this.closeModal = document.getElementById('close-modal');
+                this.modalSpeakBtn = document.getElementById('modal-speak-btn');
+                this.modalStopBtn = document.getElementById('modal-stop-btn');
+                this.modalRepeatBtn = document.getElementById('modal-repeat-btn');
+                this.modalStatusText = document.getElementById('modal-status-text');
+                this.modalAiAvatar = document.getElementById('modal-ai-avatar');
+                this.modalAvatarIcon = document.getElementById('modal-avatar-icon');
+                this.modalPlayIcon = document.getElementById('modal-play-icon');
+                this.modalPauseIcon = document.getElementById('modal-pause-icon');
+                this.modalVoiceSelect = document.getElementById('modal-voice-select');
+                this.modalSpeedSlider = document.getElementById('modal-speed-slider');
+                this.modalSpeedValue = document.getElementById('modal-speed-value');
+            }
+
+            loadVoices() {
+                this.voices = this.synth.getVoices();
+                
+                // Populate voice select
+                this.modalVoiceSelect.innerHTML = '<option value="">Default Voice</option>';
+                this.voices.forEach((voice, index) => {
+                    const option = document.createElement('option');
+                    option.value = index;
+                    option.textContent = `${voice.name} (${voice.lang})`;
+                    this.modalVoiceSelect.appendChild(option);
+                });
+
+                // Set default to Indian English voice if available
+                this.setIndianEnglishVoice();
+
+                // If voices aren't loaded yet, wait for them
+                if (this.voices.length === 0) {
+                    this.synth.addEventListener('voiceschanged', () => {
+                        this.loadVoices();
+                    });
+                }
+            }
+
+            setIndianEnglishVoice() {
+                // Look for Indian English voices
+                const indianVoices = this.voices.filter(voice => 
+                    voice.lang === 'en-IN' || 
+                    voice.name.toLowerCase().includes('india') ||
+                    voice.name.toLowerCase().includes('indian') ||
+                    voice.name.toLowerCase().includes('google india') ||
+                    voice.name.toLowerCase().includes('microsoft india')
+                );
+                
+                if (indianVoices.length > 0) {
+                    const voiceIndex = this.voices.indexOf(indianVoices[0]);
+                    this.modalVoiceSelect.value = voiceIndex;
+                } else {
+                    // Fallback to any English voice
+                    const englishVoices = this.voices.filter(voice => 
+                        voice.lang.startsWith('en') && 
+                        (voice.name.includes('Google') || voice.name.includes('Microsoft'))
+                    );
+                    
+                    if (englishVoices.length > 0) {
+                        const voiceIndex = this.voices.indexOf(englishVoices[0]);
+                        this.modalVoiceSelect.value = voiceIndex;
+                    }
+                }
+            }
+
+            setupEventListeners() {
+                this.aiVoiceBtn.addEventListener('click', () => this.openModal());
+                this.aiVoiceBtn.addEventListener('mouseenter', () => this.showTooltip());
+                this.aiVoiceBtn.addEventListener('mouseleave', () => this.hideTooltip());
+                this.closeModal.addEventListener('click', () => this.closeModalWindow());
+                this.aiModal.addEventListener('click', (e) => {
+                    if (e.target === this.aiModal) this.closeModalWindow();
+                });
+                
+                this.modalSpeakBtn.addEventListener('click', () => this.toggleSpeech());
+                this.modalStopBtn.addEventListener('click', () => this.stopSpeech());
+                this.modalRepeatBtn.addEventListener('click', () => this.speakIntroduction());
+                
+                this.modalSpeedSlider.addEventListener('input', (e) => {
+                    this.modalSpeedValue.textContent = `${parseFloat(e.target.value).toFixed(1)}x`;
+                });
+
+                // Auto-play introduction when page loads
+                setTimeout(() => {
+                    this.autoPlayIntroduction();
+                }, 1000); // Wait 1 second after page load
+            }
+
+            showTooltip() {
+                this.aiTooltip.style.opacity = '1';
+            }
+
+            hideTooltip() {
+                this.aiTooltip.style.opacity = '0';
+            }
+
+            openModal() {
+                this.aiModal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+
+            closeModalWindow() {
+                this.aiModal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+                this.stopSpeech();
+            }
+
+            getIntroductionText() {
+                return `Welcome to Edusphere! I'm your AI learning companion. Here you can choose your learning path - whether you're a student looking to learn, a mentor ready to teach, or a creator wanting to build educational content. We have comprehensive resources for JEE, NEET, CSE, and many other subjects. Let's start your learning journey together!`;
+            }
+
+            autoPlayIntroduction() {
+                // Check if user has interacted with the page (required for autoplay)
+                if (document.visibilityState === 'visible') {
+                    this.speakIntroduction();
+                } else {
+                    // If page is not visible, wait and try again
+                    setTimeout(() => {
+                        this.autoPlayIntroduction();
+                    }, 500);
+                }
+            }
+
+            speakIntroduction() {
+                if (this.isSpeaking) {
+                    this.stopSpeech();
+                    return;
+                }
+
+                const text = this.getIntroductionText();
+                this.speak(text);
+            }
+
+            speak(text) {
+                this.synth.cancel();
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                const selectedVoiceIndex = this.modalVoiceSelect.value;
+                if (selectedVoiceIndex && this.voices[selectedVoiceIndex]) {
+                    utterance.voice = this.voices[selectedVoiceIndex];
+                }
+
+                utterance.rate = parseFloat(this.modalSpeedSlider.value);
+                utterance.pitch = 1;
+                utterance.volume = 1;
+
+                utterance.onstart = () => {
+                    this.isSpeaking = true;
+                    this.updateUI(true);
+                };
+
+                utterance.onend = () => {
+                    this.isSpeaking = false;
+                    this.updateUI(false);
+                };
+
+                utterance.onerror = (event) => {
+                    console.error('Speech synthesis error:', event);
+                    this.isSpeaking = false;
+                    this.updateUI(false);
+                    this.modalStatusText.textContent = 'Error occurred while speaking';
+                };
+
+                this.currentUtterance = utterance;
+                this.synth.speak(utterance);
+            }
+
+            stopSpeech() {
+                this.synth.cancel();
+                this.isSpeaking = false;
+                this.updateUI(false);
+            }
+
+            toggleSpeech() {
+                if (this.isSpeaking) {
+                    this.stopSpeech();
+                } else {
+                    this.speakIntroduction();
+                }
+            }
+
+            updateUI(speaking) {
+                if (speaking) {
+                    this.modalStatusText.textContent = 'Speaking...';
+                    this.modalStopBtn.disabled = false;
+                    this.modalPlayIcon.classList.add('hidden');
+                    this.modalPauseIcon.classList.remove('hidden');
+                    this.modalAiAvatar.classList.add('animate-pulse');
+                    this.modalAvatarIcon.textContent = '🗣️';
+                    
+                    // Update floating button
+                    this.aiRobotIcon.classList.add('hidden');
+                    this.aiSpeakingIcon.classList.remove('hidden');
+                    this.tooltipText.textContent = 'AI is speaking...';
+                    this.aiVoiceBtn.classList.add('animate-pulse');
+                } else {
+                    this.modalStatusText.textContent = 'Click to hear the introduction';
+                    this.modalStopBtn.disabled = true;
+                    this.modalPlayIcon.classList.remove('hidden');
+                    this.modalPauseIcon.classList.add('hidden');
+                    this.modalAiAvatar.classList.remove('animate-pulse');
+                    this.modalAvatarIcon.textContent = '🤖';
+                    
+                    // Update floating button
+                    this.aiRobotIcon.classList.remove('hidden');
+                    this.aiSpeakingIcon.classList.add('hidden');
+                    this.tooltipText.textContent = 'Meet Edusphere AI';
+                    this.aiVoiceBtn.classList.remove('animate-pulse');
+                }
+            }
+        }
+
+        // Initialize the AI modal when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            new EdusphereAIModal();
+        });
+    </script>
+</body>
+</html>

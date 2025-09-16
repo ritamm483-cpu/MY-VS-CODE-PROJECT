@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edusphere — Mentors & Local Tutors</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gradient-to-br from-white via-slate-50 to-indigo-50 min-h-screen font-sans">
+
+  <!-- Header -->
+  <header class="w-full flex justify-between items-center px-8 py-4 bg-white shadow">
+    <a href="../index.html" class="px-4 py-2 bg-gray-200 rounded-lg hover:bg-gray-300">← Back</a>
+    <h1 class="text-2xl font-bold text-gray-800">Mentors & Local Tutors</h1>
+    <a href="../index.html" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Home</a>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-6 py-8">
+    
+    <!-- Registration Section -->
+    <section id="register" class="mb-12">
+      <div class="text-center mb-8">
+        <h2 class="text-4xl font-bold text-slate-900 mb-4">Join Our Community</h2>
+        <p class="text-lg text-slate-600">Connect with mentors or find students to guide</p>
+      </div>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Mentor Registration -->
+        <div class="bg-white/70 backdrop-blur-lg rounded-2xl shadow-xl p-8 border border-sky-200">
+          <div class="text-center mb-6">
+            <div class="w-16 h-16 bg-sky-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <span class="text-2xl">👨‍🏫</span>
+            </div>
+            <h3 class="text-2xl font-bold text-sky-700">Mentor Registration</h3>
+            <p class="text-slate-600 mt-2">Share your expertise and guide students</p>
+          </div>
+          
+          <form id="mentor-form" class="space-y-4">
+            <input name="name" placeholder="Full Name" required 
+                   class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:border-transparent transition">
+            <input name="role" placeholder="Role/Company" 
+                   class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:border-transparent transition">
+            <input name="city" placeholder="City" 
+                   class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:border-transparent transition">
+            <input name="experience" placeholder="Experience (e.g. 3 years)" 
+                   class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:border-transparent transition">
+            <input name="abilities" placeholder="Abilities (comma separated)" 
+                   class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:border-transparent transition">
+            <input name="contact" placeholder="Contact (email/phone)" 
+                   class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:border-transparent transition">
+            <textarea name="bio" placeholder="Short bio about yourself" rows="3"
+                      class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:border-transparent transition resize-none"></textarea>
+            <button type="submit" 
+                    class="w-full bg-sky-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-sky-700 transition">
+              Register as Mentor
+            </button>
+          </form>
+        </div>
+
+        <!-- Student Registration -->
+        <div class="bg-white/70 backdrop-blur-lg rounded-2xl shadow-xl p-8 border border-indigo-200">
+          <div class="text-center mb-6">
+            <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <span class="text-2xl">🎓</span>
+            </div>
+            <h3 class="text-2xl font-bold text-indigo-700">Student Registration</h3>
+            <p class="text-slate-600 mt-2">Find mentors to accelerate your learning</p>
+          </div>
+          
+          <form id="student-form" class="space-y-4">
+            <input name="name" placeholder="Full Name" required 
+                   class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
+            <input name="email" placeholder="Email Address" required 
+                   class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
+            <input name="city" placeholder="City" 
+                   class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
+            <input name="abilities" placeholder="Skills you want to learn (comma separated)" 
+                   class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
+            <button type="submit" 
+                    class="w-full bg-indigo-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-indigo-700 transition">
+              Register as Student
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Student Dashboard Section -->
+    <section id="student-dashboard" class="bg-white/70 backdrop-blur-lg rounded-2xl shadow-xl p-8 border border-slate-200">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-slate-900 mb-4">Find Your Perfect Mentor</h2>
+        <p class="text-slate-600">Search and connect with experienced mentors</p>
+      </div>
+      
+      <!-- Search Controls -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-2">Choose Skill</label>
+          <select id="ability-select" class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+            <option value="">-- Select Skill --</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-2">City Filter</label>
+          <input id="city-filter" placeholder="Enter city" 
+                 class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-2">Search</label>
+          <div class="flex gap-2">
+            <input id="search-q" placeholder="Search by name or role" 
+                   class="flex-1 px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+            <button id="search-btn" 
+                    class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-semibold">
+              Search
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mentor List -->
+      <div id="mentor-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+  </main>
+
+  <!-- Mentor Profile Modal -->
+  <div id="profile-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="text-2xl font-bold text-slate-900">Mentor Profile</h3>
+        <button id="modal-close" class="px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition">
+          Close
+        </button>
+      </div>
+      <div id="profile-body" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

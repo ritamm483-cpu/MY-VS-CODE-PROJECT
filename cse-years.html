@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSE Years - Edusphere</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .year-card {
+      transition: all 0.3s ease;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .year-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+    .year-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-weight: bold;
+      font-size: 2rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-white to-purple-50 min-h-screen">
+  
+  <!-- Header -->
+  <header class="w-full flex justify-between items-center px-8 py-4 bg-white shadow-lg">
+    <a href="student-dashboard.html" class="px-4 py-2 bg-gray-200 rounded-lg hover:bg-gray-300 transition">← Back</a>
+    <h1 class="text-3xl font-bold text-gray-800">Computer Science & Engineering</h1>
+    <a href="index.html" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">Home</a>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-8 py-12">
+    
+    <!-- Department Info -->
+    <section class="text-center mb-12">
+      <h2 class="text-4xl font-bold text-gray-900 mb-4">Choose Your Year</h2>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+        Select your academic year to access relevant course materials, notes, and resources for Computer Science & Engineering.
+      </p>
+    </section>
+
+    <!-- Year Selection Grid -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+      
+      <!-- 1st Year -->
+      <div class="year-card bg-white rounded-2xl shadow-xl p-8 text-center cursor-pointer" onclick="window.location.href='cse-notes.html?year=1'">
+        <div class="year-icon">1</div>
+        <h3 class="text-2xl font-bold text-white mb-2">1st Year</h3>
+        <p class="text-white/90 mb-4">Foundation subjects and basic programming</p>
+        <div class="text-white/80 text-sm">
+          <p>• Mathematics</p>
+          <p>• Physics</p>
+          <p>• Chemistry</p>
+          <p>• Programming</p>
+        </div>
+      </div>
+
+      <!-- 2nd Year -->
+      <div class="year-card bg-white rounded-2xl shadow-xl p-8 text-center cursor-pointer" onclick="window.location.href='cse-notes.html?year=2'">
+        <div class="year-icon">2</div>
+        <h3 class="text-2xl font-bold text-white mb-2">2nd Year</h3>
+        <p class="text-white/90 mb-4">Core computer science fundamentals</p>
+        <div class="text-white/80 text-sm">
+          <p>• Data Structures</p>
+          <p>• Algorithms</p>
+          <p>• Database Systems</p>
+          <p>• Computer Networks</p>
+        </div>
+      </div>
+
+      <!-- 3rd Year -->
+      <div class="year-card bg-white rounded-2xl shadow-xl p-8 text-center cursor-pointer" onclick="window.location.href='cse-notes.html?year=3'">
+        <div class="year-icon">3</div>
+        <h3 class="text-2xl font-bold text-white mb-2">3rd Year</h3>
+        <p class="text-white/90 mb-4">Advanced programming and systems</p>
+        <div class="text-white/80 text-sm">
+          <p>• Operating Systems</p>
+          <p>• Software Engineering</p>
+          <p>• Web Development</p>
+          <p>• Machine Learning</p>
+        </div>
+      </div>
+
+      <!-- 4th Year -->
+      <div class="year-card bg-white rounded-2xl shadow-xl p-8 text-center cursor-pointer" onclick="window.location.href='cse-notes.html?year=4'">
+        <div class="year-icon">4</div>
+        <h3 class="text-2xl font-bold text-white mb-2">4th Year</h3>
+        <p class="text-white/90 mb-4">Specialized topics and project work</p>
+        <div class="text-white/80 text-sm">
+          <p>• Artificial Intelligence</p>
+          <p>• Cloud Computing</p>
+          <p>• Cybersecurity</p>
+          <p>• Final Project</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Additional Info -->
+    <section class="mt-16 text-center">
+      <div class="bg-white rounded-xl shadow-lg p-6 max-w-4xl mx-auto">
+        <h3 class="text-2xl font-bold text-gray-800 mb-4">About CSE Department</h3>
+        <p class="text-gray-600 leading-relaxed">
+          Computer Science and Engineering focuses on the design, development, and maintenance of software systems and computer applications. 
+          Our comprehensive curriculum covers everything from basic programming concepts to advanced topics like artificial intelligence, 
+          machine learning, and cybersecurity, preparing students for careers in software development, data science, and technology innovation.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>

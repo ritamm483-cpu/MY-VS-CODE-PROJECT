@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JEE Rank Wise College Selector</title>
+    <link rel="stylesheet" href="jeestyle.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>JEE Rank Wise College Finder</h1>
+            <p>Find engineering colleges based on your JEE rank and preferred state</p>
+        </header>
+        <div class="filter-section">
+            <div class="input-group">
+                <label for="jeeRank">Your JEE Rank:</label>
+                <input type="number" id="jeeRank" placeholder="Enter your rank" min="1">
+            </div>
+            
+            <div class="input-group">
+                <label for="stateSelect">Select State:</label>
+                <select id="stateSelect">
+                    <option value="all">All States</option>
+                    <option value="maharashtra">Maharashtra</option>
+                    <option value="karnataka">Karnataka</option>
+                    <option value="tamilnadu">Tamil Nadu</option>
+                    <option value="delhi">Delhi</option>
+                    <option value="westbengal">West Bengal</option>
+                    <option value="gujarat">Gujarat</option>
+                    <option value="rajasthan">Rajasthan</option>
+                    <option value="andhrapradesh">Andhra Pradesh</option>
+                    <option value="kerala">Kerala</option>
+                    <option value="uttarpradesh">Uttar Pradesh</option>
+                </select>
+            </div>
+
+            <button id="findColleges" class="find-btn">Find Colleges</button>
+        </div>
+
+        <div class="results-section">
+            <h2>Available Colleges</h2>
+            <div id="collegeList" class="college-grid">
+                <!-- Colleges will be populated here by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

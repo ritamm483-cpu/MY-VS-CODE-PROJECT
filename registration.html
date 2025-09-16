@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Edusphere — Registration</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .registration-container {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .form-container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+    }
+    .input-field {
+      transition: all 0.3s ease;
+    }
+    .input-field:focus {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+    .register-btn {
+      transition: all 0.3s ease;
+    }
+    .register-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+    .user-type-card {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .user-type-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    }
+    .user-type-card.selected {
+      border-color: #3b82f6;
+      background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+    }
+    .success-message {
+      animation: slideIn 0.5s ease-out;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen registration-container flex items-center justify-center p-6 font-sans">
+
+  <main class="w-full max-w-4xl">
+    <div class="form-container rounded-3xl shadow-2xl p-10">
+      <header class="mb-10 text-center">
+        <h1 class="text-4xl font-extrabold text-slate-900 mb-2">Join Edusphere</h1>
+        <p class="text-slate-600 text-lg">Create your account and start your learning journey 🚀</p>
+      </header>
+
+      <!-- User Type Selection -->
+      <div class="mb-8">
+        <h3 class="text-lg font-semibold text-slate-700 mb-4 text-center">I want to register as:</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="user-type-card p-6 rounded-2xl border-2 border-slate-200 text-center" data-type="student">
+            <div class="text-4xl mb-3">🎓</div>
+            <h4 class="text-xl font-bold text-slate-700">Student</h4>
+            <p class="text-sm text-slate-500 mt-2">Access courses and find mentors</p>
+          </div>
+          <div class="user-type-card p-6 rounded-2xl border-2 border-slate-200 text-center" data-type="mentor">
+            <div class="text-4xl mb-3">👨‍🏫</div>
+            <h4 class="text-xl font-bold text-slate-700">Mentor</h4>
+            <p class="text-sm text-slate-500 mt-2">Guide and teach students</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Registration Form -->
+      <form id="registrationForm" class="space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label for="firstName" class="block text-sm font-medium text-slate-700 mb-2">First Name</label>
+            <input 
+              type="text" 
+              id="firstName" 
+              name="firstName" 
+              required 
+              class="input-field w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none"
+              placeholder="Enter your first name"
+            >
+          </div>
+          <div>
+            <label for="lastName" class="block text-sm font-medium text-slate-700 mb-2">Last Name</label>
+            <input 
+              type="text" 
+              id="lastName" 
+              name="lastName" 
+              required 
+              class="input-field w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none"
+              placeholder="Enter your last name"
+            >
+          </div>
+        </div>
+
+        <div>
+          <label for="email" class="block text-sm font-medium text-slate-700 mb-2">Email Address</label>
+          <input 
+            type="email" 
+            id="email" 
+            name="email" 
+            required 
+            class="input-field w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none"
+            placeholder="Enter your email address"
+          >
+        </div>
+
+        <div>
+          <label for="phone" class="block text-sm font-medium text-slate-700 mb-2">Phone Number</label>
+          <input 
+            type="tel" 
+            id="phone" 
+            name="phone" 
+            class="input-field w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none"
+            placeholder="Enter your phone number"
+          >
+        </div>
+
+        <div>
+          <label for="city" class="block text-sm font-medium text-slate-700 mb-2">City</label>
+          <input 
+            type="text" 
+            id="city" 
+            name="city" 
+            class="input-field w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none"
+            placeholder="Enter your city"
+          >
+        </div>
+
+        <!-- Student specific fields -->
+        <div id="studentFields" class="hidden">
+          <div>
+            <label for="studentId" class="block text-sm font-medium text-slate-700 mb-2">Student ID</label>
+            <input 
+              type="text" 
+              id="studentId" 
+              name="studentId" 
+              class="input-field w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none"
+              placeholder="Enter your student ID"
+            >
+          </div>
+          <div>
+            <label for="interests" class="block text-sm font-medium text-slate-700 mb-2">Areas of Interest</label>
+            <input 
+              type="text" 
+              id="interests" 
+              name="interests" 
+              class="input-field w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none"
+              placeholder="e.g., Programming, Mathematics, Science"
+            >
+          </div>
+        </div>
+
+        <!-- Mentor specific fields -->
+        <div id="mentorFields" class="hidden">
+          <div>
+            <label for="mentorId" class="block text-sm font-medium text-slate-700 mb-2">Mentor ID</label>
+            <input 
+              type="text" 
+              id="mentorId" 
+              name="mentorId" 
+              class="input-field w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none"
+              placeholder="Enter your mentor ID"
+            >
+          </div>
+          <div>
+            <label for="experience" class="block text-sm font-medium text-slate-700 mb-2">Years of Experience</label>
+            <input 
+              type="number" 
+              id="experience" 
+              name="experience" 
+              class="input-field w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none"
+              placeholder="Enter years of experience"
+            >
+          </div>
+          <div>
+            <label for="specialization" class="block text-sm font-medium text-slate-700 mb-2">Specialization</label>
+            <input 
+              type="text" 
+              id="specialization" 
+              name="specialization" 
+              class="input-field w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none"
+              placeholder="e.g., Software Development, Data Science"
+            >
+          </div>
+        </div>
+
+        <div>
+          <label for="password" class="block text-sm font-medium text-slate-700 mb-2">Password</label>
+          <input 
+            type="password" 
+            id="password" 
+            name="password" 
+            required 
+            class="input-field w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none"
+            placeholder="Create a strong password"
+          >
+        </div>
+
+        <div>
+          <label for="confirmPassword" class="block text-sm font-medium text-slate-700 mb-2">Confirm Password</label>
+          <input 
+            type="password" 
+            id="confirmPassword" 
+            name="confirmPassword" 
+            required 
+            class="input-field w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none"
+            placeholder="Confirm your password"
+          >
+        </div>
+
+        <div class="flex items-center">
+          <input type="checkbox" id="terms" required class="rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+          <label for="terms" class="ml-2 text-sm text-slate-600">
+            I agree to the <a href="#" class="text-blue-600 hover:text-blue-800">Terms and Conditions</a>
+          </label>
+        </div>
+
+        <button 
+          type="submit" 
+          class="register-btn w-full py-3 px-6 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold text-lg"
+        >
+          Create Account
+        </button>
+      </form>
+
+      <!-- Sign In Link -->
+      <div class="mt-8 text-center">
+        <p class="text-slate-600">
+          Already have an account? 
+          <a href="login.html" class="text-blue-600 hover:text-blue-800 font-semibold">Sign in here</a>
+        </p>
+      </div>
+
+      <!-- Back to Home -->
+      <div class="mt-6 text-center">
+        <a href="index.html" class="text-sm text-slate-500 hover:text-slate-700 underline">← Back to Home</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // User type selection
+    const userTypeCards = document.querySelectorAll('.user-type-card');
+    const studentFields = document.getElementById('studentFields');
+    const mentorFields = document.getElementById('mentorFields');
+    let selectedUserType = 'student';
+
+    userTypeCards.forEach(card => {
+      card.addEventListener('click', () => {
+        userTypeCards.forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        selectedUserType = card.dataset.type;
+        
+        // Show/hide relevant fields
+        if (selectedUserType === 'student') {
+          studentFields.classList.remove('hidden');
+          mentorFields.classList.add('hidden');
+        } else {
+          studentFields.classList.add('hidden');
+          mentorFields.classList.remove('hidden');
+        }
+      });
+    });
+
+    // Set default selection
+    userTypeCards[0].classList.add('selected');
+    studentFields.classList.remove('hidden');
+
+    // Registration form handling
+    document.getElementById('registrationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const formData = new FormData(this);
+      const password = formData.get('password');
+      const confirmPassword = formData.get('confirmPassword');
+      
+      // Validate passwords match
+      if (password !== confirmPassword) {
+        alert('Passwords do not match!');
+        return;
+      }
+
+      // Validate password strength
+      if (password.length < 6) {
+        alert('Password must be at least 6 characters long!');
+        return;
+      }
+
+      // Create user object
+      const userData = {
+        id: Date.now().toString(), // Simple ID generation
+        firstName: formData.get('firstName'),
+        lastName: formData.get('lastName'),
+        email: formData.get('email'),
+        phone: formData.get('phone'),
+        city: formData.get('city'),
+        userType: selectedUserType,
+        password: password, // In real app, this should be hashed
+        registrationDate: new Date().toISOString(),
+        isActive: true
+      };
+
+      // Add user type specific data
+      if (selectedUserType === 'student') {
+        userData.studentId = formData.get('studentId');
+        userData.interests = formData.get('interests');
+      } else {
+        userData.mentorId = formData.get('mentorId');
+        userData.experience = formData.get('experience');
+        userData.specialization = formData.get('specialization');
+      }
+
+      // Store in database (localStorage for demo)
+      const existingUsers = JSON.parse(localStorage.getItem('edusphere_users') || '[]');
+      
+      // Check if email already exists
+      const emailExists = existingUsers.some(user => user.email === userData.email);
+      if (emailExists) {
+        alert('An account with this email already exists!');
+        return;
+      }
+
+      existingUsers.push(userData);
+      localStorage.setItem('edusphere_users', JSON.stringify(existingUsers));
+      
+      // Show success message
+      showSuccessMessage();
+      
+      // Redirect to login page after 3 seconds
+      setTimeout(() => {
+        window.location.href = 'login.html';
+      }, 3000);
+    });
+
+    function showSuccessMessage() {
+      const button = document.querySelector('.register-btn');
+      const originalText = button.textContent;
+      
+      button.textContent = 'Account Created Successfully! Redirecting to Login...';
+      button.classList.add('bg-green-600');
+      button.classList.remove('from-blue-600', 'to-indigo-600');
+      button.disabled = true;
+      
+      // Add success animation
+      button.style.transform = 'scale(1.05)';
+      setTimeout(() => {
+        button.style.transform = 'scale(1)';
+      }, 300);
+
+      // Show success message
+      const successDiv = document.createElement('div');
+      successDiv.className = 'success-message mt-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg text-center';
+      successDiv.innerHTML = `
+        <div class="text-2xl mb-2">✅</div>
+        <p class="font-semibold">Registration Successful!</p>
+        <p class="text-sm">Your account has been created. You will be redirected to the login page shortly.</p>
+      `;
+      
+      document.getElementById('registrationForm').appendChild(successDiv);
+    }
+
+    // Check if user is already logged in
+    window.addEventListener('load', function() {
+      const userData = localStorage.getItem('edusphere_user');
+      if (userData) {
+        const user = JSON.parse(userData);
+        if (user.isLoggedIn) {
+          const shouldRedirect = confirm('You are already logged in. Would you like to continue to your dashboard?');
+          if (shouldRedirect) {
+            if (user.userType === 'student') {
+              window.location.href = 'student-dashboard.html';
+            } else {
+              window.location.href = 'mentor.html';
+            }
+          }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

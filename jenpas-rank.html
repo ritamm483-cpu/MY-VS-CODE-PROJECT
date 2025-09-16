@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JENPAS Rank-wise Colleges</title>
+  <link rel="stylesheet" href="jenpas-style.css" />
+</head>
+<body>
+  <header>
+    <h1>JENPAS — Rank-wise State College List</h1>
+    <p class="sub">State ke hisaab se college names aur rank dikhaye gaye hain. Example data editable hai.</p>
+  </header>
+
+  <section class="controls">
+    <label>
+      State:
+      <select id="stateFilter">
+        <option value="All">All States</option>
+      </select>
+    </label>
+
+    <label>
+      Min Rank:
+      <input type="number" id="minRank" placeholder="1" min="1" />
+    </label>
+    <label>
+      Max Rank:
+      <input type="number" id="maxRank" placeholder="10000" min="1" />
+    </label>
+
+    <button id="applyFilter">Apply</button>
+    <button id="resetFilter">Reset</button>
+
+    <div class="sort">
+      <span>Sort by:</span>
+      <button id="sortAsc">Rank ↑</button>
+      <button id="sortDesc">Rank ↓</button>
+    </div>
+  </section>
+
+  <main id="listContainer">
+    <!-- JS will render grouped lists here -->
+  </main>
+
+  <footer>
+    <small>Tip: data array is in <code>script.js</code> — edit to add real colleges.</small>
+  </footer>
+
+  <script src="jenpas-script.js"></script>
+</body>
+</html>
